@@ -7,14 +7,26 @@ const dbConnection = require('./config/db_connection')
 const student_router = require('./routes/student_routes')
 const authRouter = require('./routes/auth_routes')
 
+const cors = require('cors')
+
+
+
 const PORT = 4000 || 8000
 
 app.use(express.json())
 
 dbConnection()
 
+// fixing core error
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
+
 app.use('/students', student_router)
 app.use('/auth', authRouter)
+
+
 
 
 app.get('/', (req, res) => {
