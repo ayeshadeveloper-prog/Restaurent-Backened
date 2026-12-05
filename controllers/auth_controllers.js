@@ -42,7 +42,7 @@ const siginController = async (req, res) => {
 
         if (findUser.length > 0) {
             const isPasswordMatched = await bcrypt.compare(password, findUser[0].password);
-            if (!isPasswordMatched) { return res.json({ "msg": "password doesn't match!" }) }
+            if (!isPasswordMatched) { return res.json({ "msg": "password doesn't match!","status":401 }) }
 
             const userResult = {
                 userName: findUser[0].userName,
