@@ -10,7 +10,7 @@ const signupController = async (req, res) => {
 
         const hashedPassword = bcrypt.hashSync(password, 8)
 
-        const userData = { userName, email, password: hashedPassword }
+        const userData = { userName, email, password: hashedPassword,role:"customer" }
 
         const newUser = new AuthModel(userData)
         const dbUser = newUser.save()
@@ -48,7 +48,8 @@ const siginController = async (req, res) => {
                 userName: findUser[0].userName,
                 email: findUser[0].email,
                 date: findUser[0].date,
-                _id: findUser[0]._id
+                _id: findUser[0]._id,
+                role: findUser[0].role,
             }
 
             const token = await jwt.sign(userResult, process.env.SECRET_KEY, { expiresIn: '8h' });
