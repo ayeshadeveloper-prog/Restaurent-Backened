@@ -6,6 +6,7 @@ dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const dbConnection = require('./config/db_connection')
 const student_router = require('./routes/student_routes')
 const authRouter = require('./routes/auth_routes')
+const userRouter = require('./routes/user_routes')
 
 const cors = require('cors')
 
@@ -25,6 +26,7 @@ app.use(cors({
 
 app.use('/students', student_router)
 app.use('/auth', authRouter)
+app.use('/users', userRouter)
 
 
 

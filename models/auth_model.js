@@ -1,6 +1,11 @@
 const mongoose = require("mongoose");
 
 const authSchema = mongoose.Schema({
+    name: {
+        type: String,
+        trim: true,
+        default: ""
+    },
     userName: {
         type: String,
         required: true,
@@ -27,6 +32,11 @@ const authSchema = mongoose.Schema({
         type: String,
         required: true,
         default:"customer"
+    },
+    status: {
+        type: String,
+        enum: ["active", "inactive"],
+        default: "active"
     },
     date: {
         type: Date,
